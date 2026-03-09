@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wild Birds</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f1011;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Fullscreen Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: black;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Full Image */
+.modal img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;   /* 👈 prevents cropping */
+}
+
+/* Text on Image */
+.modal-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 80%;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+.modal-text h2 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    cursor: pointer;
+    color: white;
+    z-index: 3;
+}
+</style>
+</head>
+<body>
+
+<h1>Sponges (Phylum Porifera)</h1>
+
+<div class="gallery">   
+<img src="https://i.pinimg.com/736x/28/f8/65/28f865ad68c70b90dcb285eca2114183.jpg"data-name="Acropora (Branching Coral)"data-info="">
+<img src="https://i.pinimg.com/1200x/a8/ef/3e/a8ef3e623ec55f4f148c964fda09a24a.jpg"data-name="Aplysina (Tube Sponge)"data-info="">
+<img src="https://i.pinimg.com/1200x/c8/7a/d1/c87ad1cc7c2e5bd6708fe1bff09f87c9.jpg"data-name="Cliona (Cup Sponge – likely species)"data-info="">
+<img src="https://i.pinimg.com/736x/1e/7d/df/1e7ddf02e3805d0b80e01722c41c17f4.jpg"data-name=""data-info="">
+<img src="https://i.pinimg.com/736x/32/2b/8a/322b8a64bf056b91dcf85a9ff333aa5f.jpg"data-name="Cliona"data-info="">
+<img src="https://i.pinimg.com/736x/c7/c4/00/c7c400678085288a2d843503e9f815d6.jpg"data-name="Sycon (Scypha)"data-info="">
+<img src="https://i.pinimg.com/1200x/ec/03/d5/ec03d5b52459ea5450fb854c69db7748.jpg"data-name="Euplectella"data-info="">
+<img src="https://i.pinimg.com/1200x/02/cd/55/02cd5594f0a66593ae282e1e04fd4b4b.jpg"data-name="Leucosolenia"data-info="">
+<img src="https://i.pinimg.com/736x/2a/c7/6f/2ac76f140ea99c618b47713d86d92cb5.jpg"data-name="Hyalonema"data-info="">
+</div>
+<!-- Modal -->
+<div class="modal" id="infoModal">
+    <span class="close">&times;</span>
+    <img id="modalImage">
+    <div class="modal-text">
+        <h2 id="animalName"></h2>
+        <p id="animalInfo"></p>
+    </div>
+</div>
+
+<script>
+const modal = document.getElementById('infoModal');
+const modalImage = document.getElementById('modalImage');
+const animalName = document.getElementById('animalName');
+const animalInfo = document.getElementById('animalInfo');
+const closeBtn = document.querySelector('.close');
+const images = document.querySelectorAll('.gallery img');
+
+images.forEach(img => {
+    img.addEventListener('click', () => {
+        modalImage.src = img.src;
+        animalName.textContent = img.dataset.name;
+        animalInfo.textContent = img.dataset.info;
+        modal.style.display = "flex";
+    });
+});
+
+closeBtn.addEventListener('click', () => {
+    modal.style.display = "none";
+});
+
+window.addEventListener('click', (e) => {
+    if(e.target === modal) {
+        modal.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Animals</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f1011;
+    color: aliceblue;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: cover;
+}
+
+.modal-content {
+    background-color: #1c1c1c;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 600px;
+    width: 90%;
+    text-align: left;
+    color: #fff;
+    position: relative;
+}
+
+.modal-content img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.close {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 25px;
+    cursor: pointer;
+    color: #fff;
+}
+
+</style>
+</head>
+<body>
+
+<h1>🐾Primates</h1>
+
+<div class="gallery">
+    <img src="https://i.pinimg.com/1200x/4b/b1/d9/4bb1d9c44203b1f42196638274cf7151.jpg" alt="Chimpanzee (Pan troglodytes)" data-name="Chimpanzee (Pan troglodytes)" data-info="">
+    <img src="https://i.pinimg.com/736x/23/5c/97/235c978311800cdfffd55d36d2f903a7.jpg" alt="Gorilla (Gorilla gorilla & Gorilla beringei)" data-name="Gorilla (Gorilla gorilla & Gorilla beringei)" data-info="">
+    <img src="https://i.pinimg.com/1200x/d0/0d/86/d00d8636594a454e970d499e845fa27b.jpg" alt="Orangutan (Pongo pygmaeus & Pongo abelii)" data-name="Orangutan (Pongo pygmaeus & Pongo abelii)" data-info="">
+    <img src="https://i.pinimg.com/736x/24/f3/34/24f334521558cae2716eac0b0bbc4114.jpg" alt="Tonkin Snub-nosed Monkey (Rhinopithecus avunculus)" data-name="Tonkin Snub-nosed Monkey (Rhinopithecus avunculus)" data-info="">
+    <img src="https://i.pinimg.com/1200x/e1/7d/99/e17d99e9e04041371f4fd62505f5bea7.jpg" alt="Capuchin Monkey (Cebus spp.)" data-name="Capuchin Monkey (Cebus spp.)" data-info="">
+    <img src="https://i.pinimg.com/1200x/d7/51/d3/d751d3c03b49a8512a52b0da5b21193b.jpg" alt="Japanese Macaque (Snow Monkey) (Macaca fuscata)    " data-name="Japanese Macaque (Snow Monkey) (Macaca fuscata)" data-info="">
+
+</div>
+
+<!-- Modal for info -->
+<div class="modal" id="infoModal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2 id="animalName"></h2>
+        <img id="animalImg" src="" alt="">
+        <p id="animalInfo"></p>
+    </div>
+</div>
+<script>
+const modal = document.getElementById('infoModal');
+const animalName = document.getElementById('animalName');
+const animalImg = document.getElementById('animalImg');
+const animalInfo = document.getElementById('animalInfo');
+const closeBtn = document.querySelector('.close');
+
+const images = document.querySelectorAll('.gallery img');
+
+images.forEach(img => {
+    img.addEventListener('click', () => {
+        animalName.textContent = img.dataset.name;
+        animalImg.src = img.src;
+        animalInfo.textContent = img.dataset.info;
+        modal.style.display = 'flex';
+    });
+});
+
+closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+});
+
+// Close modal when clicking outside the content
+window.addEventListener('click', (e) => {
+    if(e.target === modal) {
+        modal.style.display = 'none';
+    }
+});
+</script>
+
+</body>
+</html>

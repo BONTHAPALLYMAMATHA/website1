@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wild Birds</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f1011;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Fullscreen Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: black;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Full Image */
+.modal img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;   /* 👈 prevents cropping */
+}
+
+/* Text on Image */
+.modal-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 80%;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+.modal-text h2 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    cursor: pointer;
+    color: white;
+    z-index: 3;
+}
+</style>
+</head>
+<body>
+
+<h1>🦅 Wild Birds</h1>
+
+<div class="gallery">
+    <img src="https://i.pinimg.com/1200x/09/6c/f0/096cf0bd86d308360ac40278285bcbf4.jpg"
+         data-name="Eagle"
+         data-info="Eagles are powerful birds of prey with excellent eyesight and strong talons.">
+
+    <img src="https://i.pinimg.com/736x/54/67/f9/5467f9e87301414cbad7240d9fdda95d.jpg"
+         data-name="Owl"
+         data-info="Owls are nocturnal birds known for silent flight and large eyes.">
+<img src="https://i.pinimg.com/1200x/6f/ad/51/6fad515a46c3cc2ecbf601c4124693d6.jpg" data-name="Vulture"
+         data-info="Vultures are  scavenger birds that help keep the environment clean.">
+<img src="https://i.pinimg.com/1200x/ee/46/59/ee465998896d1ac0e50508228f569d5f.jpg"data-name="Kite"data-info="Kite">
+<img src="https://i.pinimg.com/1200x/58/55/e6/5855e67dea99b1cf095d22a3b4021892.jpg"data-name="Peacock"data-info="">
+<img src="https://i.pinimg.com/1200x/b0/7d/df/b07ddfcaa2d63a0597f80d93ea67f887.jpg"data-name="KingFisher"data-info="">
+<img src="https://i.pinimg.com/1200x/90/1c/c7/901cc7611ed67c0fb50deb0d7a0c8974.jpg"data-name="Wild Duck"data-info="">
+<img src="https://i.pinimg.com/736x/49/47/52/494752c1a965c43066122711856604fd.jpg"data-name="Arctic Tern"data-info="Arctic Tern"> 
+<img src="https://i.pinimg.com/736x/b2/cd/e5/b2cde514f9176af65bc5dd4f4c236d19.jpg"data-name="Sandgrouse"data-info=""> 
+<img src="https://i.pinimg.com/736x/64/ad/70/64ad700d7c71ae7735c3d978fd4199b6.jpg"data-name="Desert Lark"data-info=""> 
+
+</div>
+<!-- Modal -->
+<div class="modal" id="infoModal">
+    <span class="close">&times;</span>
+    <img id="modalImage">
+    <div class="modal-text">
+        <h2 id="animalName"></h2>
+        <p id="animalInfo"></p>
+    </div>
+</div>
+
+<script>
+const modal = document.getElementById('infoModal');
+const modalImage = document.getElementById('modalImage');
+const animalName = document.getElementById('animalName');
+const animalInfo = document.getElementById('animalInfo');
+const closeBtn = document.querySelector('.close');
+const images = document.querySelectorAll('.gallery img');
+
+images.forEach(img => {
+    img.addEventListener('click', () => {
+        modalImage.src = img.src;
+        animalName.textContent = img.dataset.name;
+        animalInfo.textContent = img.dataset.info;
+        modal.style.display = "flex";
+    });
+});
+
+closeBtn.addEventListener('click', () => {
+    modal.style.display = "none";
+});
+
+window.addEventListener('click', (e) => {
+    if(e.target === modal) {
+        modal.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wild Birds</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f1011;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Fullscreen Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: black;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Full Image */
+.modal img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;   /* 👈 prevents cropping */
+}
+
+/* Text on Image */
+.modal-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 80%;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+.modal-text h2 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    cursor: pointer;
+    color: white;
+    z-index: 3;
+}
+</style>
+</head>
+<body>
+
+<h1>Lizards</h1>
+
+<div class="gallery">   
+<img src="https://i.pinimg.com/1200x/02/90/96/0290960565b4138ba0f540908f3a9c49.jpg"data-name="Gecko"data-info="">
+<img src="https://i.pinimg.com/736x/93/ce/98/93ce989697d96fc833fe740579d05ead.jpg"data-name="Chameleon"data-info="">
+<img src="https://i.pinimg.com/1200x/e6/ea/8b/e6ea8b031d383b74c368f048f551b2e9.jpg"data-name="Komodo Dragon"data-info="">
+<img src="https://i.pinimg.com/736x/3b/e9/d6/3be9d6638d41d1680426a79ddc5b8055.jpg"data-name="Iguana"data-info="">
+<img src="https://i.pinimg.com/736x/91/47/e7/9147e76e3c6c295cd717ee00bfd7adb7.jpg"data-name="Banded monitor lizard"data-info="">
+<img src="https://i.pinimg.com/736x/cb/25/e4/cb25e4e7448bac7f7a1ee0929efd3768.jpg"data-name="Gila Monster"data-info="">
+<img src="https://i.pinimg.com/736x/46/a8/d4/46a8d476f946f8f98bb8812134424d3f.jpg"data-name="Mexican Beaded Lizard"data-info="">
+<img src="https://dubiaroaches.com/cdn/shop/articles/desert-iguana-2370152_1280_1100x.jpg?v=1634741463"data-name="Desert Iguana (Dipsosaurus dorsalis)"data-info="">
+<img src="https://i.pinimg.com/736x/d1/c1/ad/d1c1ad1e7853e761cdeb417d052bbddf.jpg"data-name="Thorny Devil (Moloch horridus)"data-info="">
+<img src="https://i.pinimg.com/736x/31/ba/bb/31babb09dce286fd21ac21b8375e1bb6.jpg"data-name="Frilled Lizard (Frill-necked Lizard)"data-info="">
+</div>
+<!-- Modal -->
+<div class="modal" id="infoModal">
+    <span class="close">&times;</span>
+    <img id="modalImage">
+    <div class="modal-text">
+        <h2 id="animalName"></h2>
+        <p id="animalInfo"></p>
+    </div>
+</div>
+
+<script>
+const modal = document.getElementById('infoModal');
+const modalImage = document.getElementById('modalImage');
+const animalName = document.getElementById('animalName');
+const animalInfo = document.getElementById('animalInfo');
+const closeBtn = document.querySelector('.close');
+const images = document.querySelectorAll('.gallery img');
+
+images.forEach(img => {
+    img.addEventListener('click', () => {
+        modalImage.src = img.src;
+        animalName.textContent = img.dataset.name;
+        animalInfo.textContent = img.dataset.info;
+        modal.style.display = "flex";
+    });
+});
+
+closeBtn.addEventListener('click', () => {
+    modal.style.display = "none";
+});
+
+window.addEventListener('click', (e) => {
+    if(e.target === modal) {
+        modal.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>

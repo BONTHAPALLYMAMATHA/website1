@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wild Birds</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f1011;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Fullscreen Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: black;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Full Image */
+.modal img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;   /* 👈 prevents cropping */
+}
+
+/* Text on Image */
+.modal-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 80%;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+.modal-text h2 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    cursor: pointer;
+    color: white;
+    z-index: 3;
+}
+</style>
+</head>
+<body>
+
+<h1>🦜 Pet Birds</h1>
+
+<div class="gallery">   
+<img src="https://i.pinimg.com/736x/96/94/b9/9694b9b3ec4b5150994a42c85742f010.jpg"data-name="Macaw"data-info="">
+<img src="https://i.pinimg.com/736x/c6/3d/6a/c63d6a0f80d945efc140303cda55aa0c.jpg"data-name="Pale-headed Rosella"data-info="">
+<img src="https://i.pinimg.com/1200x/09/69/c4/0969c44962ea9323a89cf06268758a43.jpg"data-name="Cockatiel"data-info="">
+<img src="https://i.pinimg.com/736x/be/96/53/be9653cff892fba2de6b51a5494383bd.jpg"data-name="Canary"data-info="">
+<img src="https://i.pinimg.com/1200x/4d/e7/70/4de7702f5880b6ecb9a5ea6e959d5ce1.jpg"data-name="Finches"data-info="">
+<img src="https://i.pinimg.com/736x/ce/dc/4f/cedc4f43590c8eea716ecdde8e4d731f.jpg"data-name="African Grey Parrot"data-info="">
+<img src="https://i.pinimg.com/1200x/20/74/e3/2074e3e3f40f4c98e90de561c169cb45.jpg"data-name="Rose-breasted Cockatoos(Galahs)"data-info="">
+<img src="https://i.pinimg.com/736x/74/f8/56/74f856906f1464af2c21773020b84fb7.jpg"data-name="Dove"data-info="">
+<img src="https://i.pinimg.com/1200x/16/b7/a9/16b7a90ec09ce25821454ee90d9e4945.jpg"data-name="Bourke’s Parakeet"data-info="">
+</div>
+<!-- Modal -->
+<div class="modal" id="infoModal">
+    <span class="close">&times;</span>
+    <img id="modalImage">
+    <div class="modal-text">
+        <h2 id="animalName"></h2>
+        <p id="animalInfo"></p>
+    </div>
+</div>
+
+<script>
+const modal = document.getElementById('infoModal');
+const modalImage = document.getElementById('modalImage');
+const animalName = document.getElementById('animalName');
+const animalInfo = document.getElementById('animalInfo');
+const closeBtn = document.querySelector('.close');
+const images = document.querySelectorAll('.gallery img');
+
+images.forEach(img => {
+    img.addEventListener('click', () => {
+        modalImage.src = img.src;
+        animalName.textContent = img.dataset.name;
+        animalInfo.textContent = img.dataset.info;
+        modal.style.display = "flex";
+    });
+});
+
+closeBtn.addEventListener('click', () => {
+    modal.style.display = "none";
+});
+
+window.addEventListener('click', (e) => {
+    if(e.target === modal) {
+        modal.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>

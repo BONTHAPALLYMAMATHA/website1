@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reptiles World</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    /* 🔥 Animated Gradient Background */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1f4037);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    color: white;
+}
+/* Background Video */
+        video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 🔥 Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    animation: slideIn 1.5s ease;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #00ffcc;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: #00ffcc;
+}
+
+/* 🔥 Hero Section */
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.hero h1 {
+    font-size: 50px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.explore-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    background: #00ffcc;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.explore-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #00ffcc;
+}
+
+/* 🔥 Cards Section */
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 50px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 20px;
+    width: 280px;
+    text-align: center;
+    transition: 0.5s;
+    animation: float 4s ease-in-out infinite;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 15px;
+    height: 300px;
+    object-fit: cover;
+}
+
+.card:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 0 25px #00ffcc;
+}
+
+/* 🔥 Animations */
+@keyframes slideIn {
+    from { transform: translateX(-100px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+    .cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+}
+</style>
+<body>
+
+    <!-- 🔥 Animated Task Bar -->
+    <nav class="navbar">
+        <div class="logo"> Invertebrates</div>
+        <ul class="nav-links">
+            <li><a href="TInvertebrates.html">Home</a></li>
+            <li><a href="T1.html">Sponges (Phylum Porifera)</a></li>
+            <li><a href="T2.html">Cnidarians (Jellyfish Group)</a></li>
+            <li><a href="T3.html">Arthropods (Largest Group!)</a></li>
+            <li><a href="T4.html">Mollusks</a></li>
+        </ul>
+    </nav>
+    <!-- Background Video -->
+    <video autoplay muted loop>
+        <source src="https://www.pexels.com/download/video/11910328/" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div class="overlay"></div>
+
+
+    <!-- 🌿 Hero Section -->
+    <section class="hero">
+        <h1>Welcome to the Reptile Kingdom</h1>
+        <p>Explore the amazing world of reptiles</p>
+        <button class="explore-btn">Explore Now</button>
+    </section>
+
+    <!-- 🦎 Reptile Cards -->
+    <section class="cards">
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/ba/82/98/ba82988199f8507bc924e967f28e6572.jpg" alt="Sponges (Phylum Porifera)"><h2>Sponges (Phylum Porifera)</h2>
+            <p></p>
+        </div>
+ <div class="card">
+            <img src="https://i.pinimg.com/1200x/89/f2/8d/89f28d105e83c20cfffe6d95eae49551.jpg" alt="Cnidarians (Jellyfish Group)"><h2>Cnidarians (Jellyfish Group)</h2>
+            <p></p>
+        </div>
+ <div class="card">
+            <img src="https://i.pinimg.com/736x/08/c6/88/08c688f4f8314c8d21482df0b612da89.jpg" alt="Arthropods (Largest Group!)"><h2>Arthropods (Largest Group!)</h2>
+            <p></p>
+        </div>
+ <div class="card">
+            <img src="https://i.pinimg.com/736x/d9/94/cc/d994cc2ad929cf13466ba8b17dae4dee.jpg" alt="Mollusks"><h2>Mollusks</h2>
+            <p></p>
+        </div>
+
+        
+    </section>
+
+</body>
+</html>

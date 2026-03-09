@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Reptiles</title>
+
+<style>
+
+/* Background */
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+background-size:400% 400%;
+animation:bgMove 12s infinite;
+color:white;
+text-align:center;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Container */
+.container{
+max-width:1200px;
+margin:auto;
+padding:40px;
+}
+
+/* Title */
+h1{
+font-size:48px;
+color:#79bbd7;
+margin-bottom:10px;
+}
+
+/* Facts Section */
+
+.facts{
+margin-top:60px;
+background:rgba(137, 85, 169, 0.1);
+padding:30px;
+border-radius:20px;
+text-align:left;
+}
+
+.facts h2{
+text-align:center;
+color:#9a66c7;
+}
+
+.facts ul{
+line-height:2;
+font-size:18px;
+}
+
+
+
+/* Back Button */
+
+.back-btn{
+margin-top:40px;
+padding:12px 30px;
+border:none;
+border-radius:25px;
+background:#c94f8e;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.back-btn:hover{
+transform:scale(1.1);
+box-shadow:0 0 15px #00ffcc;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- Facts Section -->
+
+<div class="facts">
+
+<h2>🐍 Interesting Reptile Facts</h2>
+
+<ul>
+<li>Reptiles are cold-blooded animals.</li>
+<li>Their skin is covered with scales.</li>
+<li>Most reptiles lay eggs.</li>
+<li>They breathe using lungs.</li>
+<li>Reptiles first appeared more than 300 million years ago.</li>
+<li>Chameleons can change their skin color.</li>
+<li>Some snakes can swallow prey larger than their heads.</li>
+<li>Turtles are among the longest-living animals.</li>
+</ul>
+
+</div>
+
+<button class="back-btn" onclick="window.location.href='Reptiles.html'">
+Back 
+</button>
+
+</div>
+
+<!-- Modal Popup -->
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close">&times;</span>
+<h2 id="modalTitle"></h2>
+<img id="modalImg">
+<p id="modalText"></p>
+</div>
+</div>
+
+<script>
+
+const cards=document.querySelectorAll('.card');
+const modal=document.getElementById('modal');
+const title=document.getElementById('modalTitle');
+const img=document.getElementById('modalImg');
+const text=document.getElementById('modalText');
+const close=document.querySelector('.close');
+
+cards.forEach(card=>{
+card.addEventListener('click',()=>{
+title.textContent=card.dataset.name;
+img.src=card.dataset.img;
+text.textContent=card.dataset.info;
+modal.style.display='flex';
+});
+});
+
+close.onclick=()=>{
+modal.style.display='none';
+};
+
+window.onclick=(e)=>{
+if(e.target===modal){
+modal.style.display='none';
+}
+};
+
+</script>
+
+</body>
+</html>

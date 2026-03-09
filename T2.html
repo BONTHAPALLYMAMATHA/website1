@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wild Birds</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f1011;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Fullscreen Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: black;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Full Image */
+.modal img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;   /* 👈 prevents cropping */
+}
+
+/* Text on Image */
+.modal-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 80%;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+.modal-text h2 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    cursor: pointer;
+    color: white;
+    z-index: 3;
+}
+</style>
+</head>
+<body>
+
+<h1>Cnidarians (Jellyfish Group)</h1>
+
+<div class="gallery">   
+<img src="https://i.pinimg.com/736x/54/3e/18/543e185cede6df7e0326a1e3bca89fb0.jpg"data-name="Alcyonacea (Soft Coral / Sea Fan type)"data-info="">
+<img src="https://i.pinimg.com/1200x/aa/53/a6/aa53a64fb6a851f329390fe67358850c.jpg"data-name="Aurelia – Moon jellyfish"data-info="">
+<img src="https://i.pinimg.com/736x/ca/ed/5e/caed5e59fe7a32c97f87b7c938179d3e.jpg"data-name="Physalia"data-info="">
+<img src="https://i.pinimg.com/1200x/ab/eb/e7/abebe70316efee9c8579d4993708962e.jpg"data-name="Obelia"data-info="">
+<img src="https://i.pinimg.com/736x/51/ee/37/51ee37c9914b43302820f5b132ed0b4b.jpg"data-name="Hydra"data-info="">
+<img src="https://i.pinimg.com/1200x/ad/a9/c3/ada9c3c9ff3a1835141f2f57d9ba1b10.jpg"data-name="Adamsia"data-info="">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Zigzag_coral_%28Madrepora_oculata%29.jpg/1280px-Zigzag_coral_%28Madrepora_oculata%29.jpg"data-name="Madrepora"data-info="">
+<img src="https://i.pinimg.com/736x/29/1c/d7/291cd7233d0623692194292d47c74743.jpg"data-name="Metridium"data-info="">
+<img src="https://i.pinimg.com/736x/52/b5/c6/52b5c60f8532d46265bccf1aae36b5f6.jpg"data-name="Gorgonia"data-info="">
+</div>
+<!-- Modal -->
+<div class="modal" id="infoModal">
+    <span class="close">&times;</span>
+    <img id="modalImage">
+    <div class="modal-text">
+        <h2 id="animalName"></h2>
+        <p id="animalInfo"></p>
+    </div>
+</div>
+
+<script>
+const modal = document.getElementById('infoModal');
+const modalImage = document.getElementById('modalImage');
+const animalName = document.getElementById('animalName');
+const animalInfo = document.getElementById('animalInfo');
+const closeBtn = document.querySelector('.close');
+const images = document.querySelectorAll('.gallery img');
+
+images.forEach(img => {
+    img.addEventListener('click', () => {
+        modalImage.src = img.src;
+        animalName.textContent = img.dataset.name;
+        animalInfo.textContent = img.dataset.info;
+        modal.style.display = "flex";
+    });
+});
+
+closeBtn.addEventListener('click', () => {
+    modal.style.display = "none";
+});
+
+window.addEventListener('click', (e) => {
+    if(e.target === modal) {
+        modal.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>

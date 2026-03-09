@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Animals</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f1011;
+    color: aliceblue;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: cover;
+}
+
+.modal-content {
+    background-color: #1c1c1c;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 600px;
+    width: 90%;
+    text-align: left;
+    color: #fff;
+    position: relative;
+}
+
+.modal-content img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.close {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 25px;
+    cursor: pointer;
+    color: #fff;
+}
+
+</style>
+</head>
+<body>
+
+<h1>🐾 Rodentia</h1>
+
+<div class="gallery">
+    <img src="https://i.pinimg.com/1200x/b9/ad/64/b9ad647259341d415fb21c2e83339752.jpg" alt="Capybara (Hydrochoerus hydrochaeris)" data-name="Capybara (Hydrochoerus hydrochaeris)" data-info="">
+    <img src="https://i.pinimg.com/736x/c6/bf/98/c6bf985fcb678e7f9480cbacbc8dd28a.jpg" alt="Paca (Cuniculus paca)" data-name="Paca (Cuniculus paca)" data-info="">
+    <img src="https://i.pinimg.com/1200x/a5/cf/ed/a5cfed6c9bea57b2e828e3114f0f200a.jpg" alt="North American Beaver (Castor canadensis)" data-name="North American Beaver (Castor canadensis)" data-info="">
+    <img src="https://i.pinimg.com/1200x/df/37/94/df379455797e1b6af19afbf5928a6652.jpg" alt="Hutia (Capromyidae family)" data-name="Hutia (Capromyidae family)" data-info="">
+    <img src="https://i.pinimg.com/1200x/b2/07/14/b20714d0520eb3469c85b491eef90df8.jpg" alt="Patagonian Mara (Dolichotis patagonum)" data-name="Patagonian Mara (Dolichotis patagonum)" data-info="">
+    <img src="https://i.pinimg.com/736x/60/26/1e/60261e4fcf5800fad09777d2ced8730d.jpg" alt="Pacarana (Dinomys branickii)" data-name="Pacarana (Dinomys branickii)" data-info="">
+    
+
+</div>
+
+<!-- Modal for info -->
+<div class="modal" id="infoModal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2 id="animalName"></h2>
+        <img id="animalImg" src="" alt="">
+        <p id="animalInfo"></p>
+    </div>
+</div>
+<script>
+const modal = document.getElementById('infoModal');
+const animalName = document.getElementById('animalName');
+const animalImg = document.getElementById('animalImg');
+const animalInfo = document.getElementById('animalInfo');
+const closeBtn = document.querySelector('.close');
+
+const images = document.querySelectorAll('.gallery img');
+
+images.forEach(img => {
+    img.addEventListener('click', () => {
+        animalName.textContent = img.dataset.name;
+        animalImg.src = img.src;
+        animalInfo.textContent = img.dataset.info;
+        modal.style.display = 'flex';
+    });
+});
+
+closeBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+});
+
+// Close modal when clicking outside the content
+window.addEventListener('click', (e) => {
+    if(e.target === modal) {
+        modal.style.display = 'none';
+    }
+});
+</script>
+
+</body>
+</html>

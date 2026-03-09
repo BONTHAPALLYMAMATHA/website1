@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Animals</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f1011;
+    color: aliceblue;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255,255,255,0.3);
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #1c1c1c;
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 600px;
+    width: 90%;
+    text-align: left;
+    color: #fff;
+    position: relative;
+}
+
+.modal-content img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 25px;
+    cursor: pointer;
+    color: #fff;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🐋 Aquatic Mammals</h1>
+
+<div class="gallery">
+
+<img src="https://i.pinimg.com/1200x/fe/c0/7b/fec07b04ef16b6fdfd6da49594169722.jpg"
+alt="Bottlenose Dolphin"
+data-name="Bottlenose Dolphin"
+data-info="Playful and intelligent marine mammal.<br>Scientific Name: Tursiops truncatus<br>Diet: Fish and squid<br>Habitat: Oceans worldwide">
+
+<img src="https://i.pinimg.com/1200x/d9/d9/a4/d9d9a432f00e57c91e6fb930e00f54a8.jpg"
+alt="Orca"
+data-name="Orca (Killer Whale)"
+data-info="Largest member of the dolphin family.<br>Scientific Name: Orcinus orca<br>Diet: Fish, seals, whales<br>Known for: Black and white pattern">
+
+<img src="https://i.pinimg.com/1200x/e3/37/90/e33790043156911d1b2a1271ae7c2a4d.jpg"
+alt="Narwhal"
+data-name="Narwhal"
+data-info="Known as the unicorn of the sea.<br>Scientific Name: Monodon monoceros<br>Habitat: Arctic Ocean<br>Feature: Long spiral tusk">
+
+<img src="https://i.pinimg.com/1200x/2e/39/c8/2e39c86edc717f88c9021b5b64f6b87b.jpg"
+alt="Beluga Whale"
+data-name="Beluga Whale"
+data-info="White whale with a rounded forehead.<br>Scientific Name: Delphinapterus leucas<br>Habitat: Arctic waters<br>Nickname: Sea Canary">
+
+<img src="https://i.pinimg.com/1200x/cc/8c/88/cc8c88d6df0d9add7d5cb2748c95c237.jpg"
+alt="Baikal Seal"
+data-name="Baikal Seal"
+data-info="One of the few freshwater seals.<br>Habitat: Lake Baikal in Russia<br>Known for: Large expressive eyes">
+
+<img src="https://i.pinimg.com/736x/fe/77/33/fe773376d554b789697c9de3f8a005c8.jpg"
+alt="Sea Otter"
+data-name="Sea Otter"
+data-info="Marine mammal with very thick fur.<br>Scientific Name: Enhydra lutris<br>Diet: Shellfish and sea urchins<br>Known for: Using tools">
+
+<img src="https://i.pinimg.com/1200x/ab/a7/b5/aba7b513d9c02cbdfe97d0adcd80958f.jpg"
+alt="Amazon River Dolphin"
+data-name="Amazon River Dolphin"
+data-info="Pink colored freshwater dolphin.<br>Scientific Name: Inia geoffrensis<br>Habitat: Amazon River">
+
+<img src="https://i.pinimg.com/1200x/97/67/d6/9767d61fe97754f5c8703e55d34717c7.jpg"
+alt="Manatee"
+data-name="Manatee (Sea Cow)"
+data-info="Large gentle herbivorous marine mammal.<br>Diet: Seagrass<br>Nickname: Sea Cow">
+
+<img src="https://i.pinimg.com/736x/7c/47/ce/7c47ceafebe60d91884485665d922a7c.jpg"
+alt="Humpback Whale"
+data-name="Humpback Whale"
+data-info="Famous for breaching and singing songs.<br>Scientific Name: Megaptera novaeangliae<br>Length: Up to 16 meters">
+
+<img src="https://i.pinimg.com/736x/7d/3b/f3/7d3bf371ec1752c7ddbc497b00374acc.jpg"
+alt="Dusky Dolphin"
+data-name="Dusky Dolphin"
+data-info="Highly acrobatic dolphin species.<br>Habitat: Southern Hemisphere oceans<br>Known for: Jumping and spinning">
+
+</div>
+
+<div class="modal" id="infoModal">
+<div class="modal-content">
+
+<span class="close">&times;</span>
+
+<h2 id="animalName"></h2>
+
+<img id="animalImg" src="" alt="">
+
+<p id="animalInfo"></p>
+
+</div>
+</div>
+
+<script>
+
+const modal = document.getElementById('infoModal');
+const animalName = document.getElementById('animalName');
+const animalImg = document.getElementById('animalImg');
+const animalInfo = document.getElementById('animalInfo');
+const closeBtn = document.querySelector('.close');
+
+const images = document.querySelectorAll('.gallery img');
+
+images.forEach(img => {
+
+img.addEventListener('click', () => {
+
+animalName.textContent = img.dataset.name;
+animalImg.src = img.src;
+animalInfo.innerHTML = img.dataset.info;
+
+modal.style.display = 'flex';
+
+});
+
+});
+
+closeBtn.addEventListener('click', () => {
+modal.style.display = 'none';
+});
+
+window.addEventListener('click', (e) => {
+if (e.target === modal) {
+modal.style.display = 'none';
+}
+});
+
+</script>
+
+</body>
+</html>

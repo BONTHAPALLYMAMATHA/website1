@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wild Birds</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f1011;
+    color: white;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+/* Gallery */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* Fullscreen Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: black;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Full Image */
+.modal img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;   /* 👈 prevents cropping */
+}
+
+/* Text on Image */
+.modal-text {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 80%;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+.modal-text h2 {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    cursor: pointer;
+    color: white;
+    z-index: 3;
+}
+</style>
+</head>
+<body>
+
+<h1>Snakes</h1>
+
+<div class="gallery">   
+<img src="https://i.pinimg.com/736x/9d/8e/07/9d8e07726a4ac531cb201861d3e71f09.jpg"data-name="Reticulated Python"data-info="">
+<img src="https://i.pinimg.com/1200x/62/c7/d2/62c7d2496b85bb638e6dc3bbc4f72b83.jpg"data-name="Green Anaconda"data-info="">
+<img src="https://i.pinimg.com/1200x/71/99/c2/7199c2d6ec88833b7091f5e1b76afee7.jpg"data-name="- Saw-scaled Viper"data-info="">
+<img src="https://i.pinimg.com/736x/cc/b9/57/ccb9573ec29d90a29d131e9b64a9122a.jpg"data-name="- Western Diamondback Rattlesnake"data-info="">
+<img src="https://i.pinimg.com/1200x/5e/f0/f2/5ef0f26f6c59b091508b9319453d0a2d.jpg"data-name="Spitting cobras"data-info="">
+<img src="https://i.pinimg.com/736x/de/04/22/de0422ab947031820da3f856dd19f4e9.jpg"data-name="King Cobra"data-info="">
+<img src="https://i.pinimg.com/736x/d9/00/b6/d900b61f0d7498c49e6f38198aa77f76.jpg"data-name="Black Mamba"data-info="">
+<img src="https://i.pinimg.com/736x/1c/2c/87/1c2c873d65f06d3d882c0e4966679037.jpg"data-name="Indian Python"data-info="">
+<img src="https://res.cloudinary.com/roundglass/image/upload/f_auto/v1614838610/roundglass/indian-rat-snake-yellow-morph-close-up-rajesh-sanap_dxhlqj.jpg"data-name="Rat Snake"data-info="">
+<img src="https://www.thesprucepets.com/thmb/6GGMs0w4Xf1nCvNN6UN4Z2yGHOE%3D/3888x0/filters%3Ano_upscale%28%29%3Astrip_icc%28%29/corn-snake-from-the-lower-florida-keys-530475947-588124bc5f9b58bdb3ec9f93.jpg"data-name="Corn Snake"data-info="">
+</div>
+<!-- Modal -->
+<div class="modal" id="infoModal">
+    <span class="close">&times;</span>
+    <img id="modalImage">
+    <div class="modal-text">
+        <h2 id="animalName"></h2>
+        <p id="animalInfo"></p>
+    </div>
+</div>
+
+<script>
+const modal = document.getElementById('infoModal');
+const modalImage = document.getElementById('modalImage');
+const animalName = document.getElementById('animalName');
+const animalInfo = document.getElementById('animalInfo');
+const closeBtn = document.querySelector('.close');
+const images = document.querySelectorAll('.gallery img');
+
+images.forEach(img => {
+    img.addEventListener('click', () => {
+        modalImage.src = img.src;
+        animalName.textContent = img.dataset.name;
+        animalInfo.textContent = img.dataset.info;
+        modal.style.display = "flex";
+    });
+});
+
+closeBtn.addEventListener('click', () => {
+    modal.style.display = "none";
+});
+
+window.addEventListener('click', (e) => {
+    if(e.target === modal) {
+        modal.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>
